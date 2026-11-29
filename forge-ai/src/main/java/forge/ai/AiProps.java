@@ -162,6 +162,8 @@ public enum AiProps {
     FLAT_MC_RISK_WEIGHT("100"),
     FLAT_MC_OVERRIDE_MAJORITY("50"),
     FLAT_MC_ENABLED("true"),
+    // Cardshire's own AI fixes (CsFixes): false = this seat plays as Forge did before them, for a same-table comparison
+    CS_FIXES("true"),
     // Sampling efficiency and deck-agnostic valuation. Setting PRUNING/CATEGORY_HOLD/ADAPTIVE_PLAYOUT to false and
     // EXTRA_ROUNDS to 0 reproduces the original flat Monte Carlo, which is what the A/B benchmark uses as baseline.
     FLAT_MC_EXTRA_ROUNDS("2"),

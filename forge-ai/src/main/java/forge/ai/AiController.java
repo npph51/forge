@@ -358,7 +358,8 @@ public class AiController {
 
             // "As this enters, choose a colour / creature type / …" is a choice the card asks for, never a reason to keep it in hand
             // (Utopia Sprawl in a deck of green alone found no colour worth naming and was never cast)
-            if (exSA != null && exSA.getApi() != null && exSA.getApi().name().startsWith("Choose") && exSA.getSubAbility() == null) {
+            if (exSA != null && exSA.getApi() != null && exSA.getApi().name().startsWith("Choose") && exSA.getSubAbility() == null
+                    && CsFixes.on(player)) {
                 continue;
             }
             if (exSA != null) {

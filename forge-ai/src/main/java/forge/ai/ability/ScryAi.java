@@ -101,7 +101,7 @@ public class ScryAi extends SpellAbilityAi {
         if (ph.isPlayerTurn(ai)) {
             if (isSorcerySpeed(sa, ai)) {
                 // a scry that then draws (Read the Bones, Preordain) is a draw spell: the second main phase is as good
-                return ph.is(PhaseType.MAIN1) || sa.isPwAbility() || (drawsAfter(sa) && ph.is(PhaseType.MAIN2));
+                return ph.is(PhaseType.MAIN1) || sa.isPwAbility() || (drawsAfter(sa) && ph.is(PhaseType.MAIN2) && forge.ai.CsFixes.on(ai));
             } else {
                 return ph.is(PhaseType.UPKEEP);
             }
@@ -163,7 +163,7 @@ public class ScryAi extends SpellAbilityAi {
             randomReturn = true;
         }
         // a sorcery-speed scry that then draws cards is card advantage, not only selection: no coin toss for it
-        if (isSorcerySpeed(sa, ai) && drawsAfter(sa)) {
+        if (isSorcerySpeed(sa, ai) && drawsAfter(sa) && forge.ai.CsFixes.on(ai)) {
             randomReturn = true;
         }
 

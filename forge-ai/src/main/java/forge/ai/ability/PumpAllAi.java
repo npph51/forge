@@ -74,7 +74,7 @@ public class PumpAllAi extends PumpAiBase {
         // an untargeted effect reaches every opponent (Massacre Wurm, Elesh Norn): weigh all of their creatures, not only the
         // strongest opponent's, or in Commander a -2/-2 that kills half the table reads as killing nothing worth it
         CardCollection human = CardLists.getValidCards(
-                (sa.usesTargeting() ? opp.getCardsIn(ZoneType.Battlefield) : ai.getOpponents().getCardsIn(ZoneType.Battlefield)),
+                (sa.usesTargeting() || !forge.ai.CsFixes.on(ai) ? opp.getCardsIn(ZoneType.Battlefield) : ai.getOpponents().getCardsIn(ZoneType.Battlefield)),
                 valid, source.getController(), source, sa);
 
         if (sa.isCurse()) {
